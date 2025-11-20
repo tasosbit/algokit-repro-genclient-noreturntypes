@@ -11,6 +11,9 @@ importers:
       '@algorandfoundation/algorand-typescript':
         specifier: ^1.0.1
         version: 1.0.1(tslib@2.8.1)
+      '@types/node':
+        specifier: ^24.10.1
+        version: 24.10.1
     devDependencies:
       '@algorandfoundation/algokit-client-generator':
         specifier: ^6.0.0

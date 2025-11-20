@@ -1,0 +1,2 @@
+ignoredBuiltDependencies:
+  - '@algorandfoundation/puya-ts'

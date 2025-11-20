@@ -18,7 +18,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "lib": [
-      "ESNext"
+      "ES2015"
     ],
   },
   "include": ["smart_contracts/**/*.ts"],

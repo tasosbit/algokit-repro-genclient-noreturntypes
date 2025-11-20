@@ -1,22 +1,26 @@
 # repro-genclient-noreturntypes
 
-Welcome to your new AlgoKit project!
+Repro of typing issue in generated clients when all contract methods have a void return type
 
-This is your workspace root. A `workspace` in AlgoKit is an orchestrated collection of standalone projects (backends, smart contracts, frontend apps and etc).
+Run `pnpm i` / `npm run build` in /projects/repro-genclient-noreturntypes
 
-By default, `projects_root_path` parameter is set to `projects`. Which instructs AlgoKit CLI to create a new directory under `projects` directory when new project is instantiated via `algokit init` at the root of the workspace.
+HelloWorld client (unchanged, with return type) compiles:
 
-## Getting Started
+```bash
+cd projects/repro-genclient-noreturntypes
+tsc --lib esnext,dom --noEmit smart_contracts/artifacts/hello_world/HelloWorldClient.ts && echo OK
+OK
+```
 
-To get started refer to `README.md` files in respective sub-projects in the `projects` directory.
+NotWorking modifies HelloWorld not to return anything. The client has a TS error:
 
-To learn more about algokit, visit [documentation](https://github.com/algorandfoundation/algokit-cli/blob/main/docs/algokit.md).
+```bash
+cd projects/repro-genclient-noreturntypes
+tsc --lib esnext,dom --noEmit smart_contracts/artifacts/notworking/NotWorkingClient.ts && echo OK
+smart_contracts/artifacts/notworking/NotWorkingClient.ts:344:60 - error TS2344: Type 'MethodReturn<TSignature>' does not satisfy the constraint 'ABIValue | ABIStruct'.
+  Type 'void' is not assignable to type 'ABIValue | ABIStruct'.
+    Type 'MethodReturn<TSignature>' is not assignable to type 'ABIStruct'.
+      Type 'void' is not assignable to type 'ABIStruct'.
 
-### GitHub Codespaces
-
-To get started execute:
-
-1. `algokit generate devcontainer` - invoking this command from the root of this repository will create a `devcontainer.json` file with all the configuration needed to run this project in a GitHub codespace. [Run the repository inside a codespace](https://docs.github.com/en/codespaces/getting-started/quickstart) to get started.
-2. `algokit init` - invoke this command inside a github codespace to launch an interactive wizard to guide you through the process of creating a new AlgoKit project
-
-Powered by [Copier templates](https://copier.readthedocs.io/en/stable/).
+344     return returnValue !== undefined ? getArc56ReturnValue<MethodReturn<TSignature>>(returnValue, this.appClient.getABIMethod(method), APP_SPEC.structs) : undefined
+```
